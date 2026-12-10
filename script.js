@@ -17,7 +17,25 @@ const EX = [
   err:["Genou avant qui dépasse trop la pointe","Buste penché en avant","Pas trop court"]},
  {id:"gainage",n:6,name:"Gainage",zone:"Abdos",muscles:["Abdominaux","Lombaires"],dur:"1:15",lvl:"Tous niveaux",sets:[3,"30 s","30 s"],
   steps:["Appui sur les avant-bras, coudes sous les épaules.","Corps aligné, fessiers et abdos contractés.","Respirer calmement sans bloquer.","Tenir la position le temps indiqué."],
-  err:["Fesses trop hautes","Dos creusé","Respiration bloquée"]}
+  err:["Fesses trop hautes","Dos creusé","Respiration bloquée"]},
+ {id:"step",n:7,name:"Montées sur step",zone:"Jambes",muscles:["Quadriceps","Fessiers","Mollets"],dur:"1:30",lvl:"Débutant",sets:[3,"12 / jambe","45 s"],
+  steps:["Face au step, poser un pied entier sur la marche.","Pousser sur la jambe d'appui pour monter, buste droit.","Ramener l'autre pied sur le step.","Redescendre en contrôlant, d'abord la jambe arrière."],
+  err:["Pied à moitié sur le step","Pousser avec la jambe restée au sol","Descente qui tombe sans contrôle"]},
+ {id:"souleve",n:8,name:"Soulevé de terre",zone:"Poids libre",muscles:["Ischios","Fessiers","Lombaires"],dur:"2:00",lvl:"Intermédiaire",sets:[4,8,"90 s"],
+  steps:["Pieds largeur de hanches, barre au-dessus du milieu des pieds.","Saisir la barre, dos plat, épaules au-dessus de la barre.","Pousser dans le sol et tendre hanches et genoux ensemble.","Redescendre la barre le long des jambes, dos toujours plat."],
+  err:["Dos rond","Barre qui s'éloigne des jambes","Charge trop lourde dès le début"]},
+ {id:"corde",n:9,name:"Corde à sauter",zone:"Cardio",muscles:["Mollets","Épaules","Cardio"],dur:"1:20",lvl:"Tous niveaux",sets:[5,"1 min","30 s"],
+  steps:["Régler la corde : poignées à hauteur des aisselles, pied dessus.","Coudes près du corps, faire tourner avec les poignets.","Petits sauts sur l'avant des pieds.","Garder un rythme régulier et respirer."],
+  err:["Sauter trop haut","Tourner avec les bras entiers","Atterrir sur les talons"]},
+ {id:"curl",n:10,name:"Curl haltères",zone:"Haut du corps",muscles:["Biceps","Avant-bras"],dur:"1:20",lvl:"Débutant",sets:[3,12,"60 s"],
+  steps:["Debout, un haltère dans chaque main, paumes vers l'avant.","Coudes collés au corps.","Monter les haltères en pliant les coudes, expirer.","Redescendre lentement jusqu'en bas."],
+  err:["Balancer le buste","Coudes qui avancent","Descente trop rapide"]},
+ {id:"elastique",n:11,name:"Tirage élastique",zone:"Haut du corps",muscles:["Dos","Épaules","Biceps"],dur:"1:25",lvl:"Débutant",sets:[3,15,"45 s"],
+  steps:["Accrocher l'élastique à hauteur de poitrine.","Reculer jusqu'à ce qu'il soit tendu, bras tendus.","Tirer les poignées vers le ventre en serrant les omoplates.","Revenir lentement sans lâcher la tension."],
+  err:["Élastique abîmé ou mal accroché","Épaules qui montent","Retour trop rapide"]},
+ {id:"ondulatoire",n:12,name:"Corde ondulatoire",zone:"Cardio",muscles:["Épaules","Bras","Gainage"],dur:"1:30",lvl:"Tous niveaux",sets:[4,"30 s","45 s"],
+  steps:["Une extrémité de corde dans chaque main, genoux fléchis.","Dos droit, abdos serrés.","Faire des vagues en alternant les bras rapidement.","Garder les vagues jusqu'au point d'ancrage."],
+  err:["Dos rond","Jambes tendues","Mouvement venant seulement des mains"]}
 ];
 
 const zones = ["Tous", ...new Set(EX.map(e => e.zone))];
@@ -36,6 +54,21 @@ function home() {
   <section class="band" id="comment"><div class="wrap">
     <h2>Comment ça marche</h2>
     <p>Sur chaque machine, il y a une plaque avec un numéro et un QR code. Tu le scannes avec ton téléphone et tu tombes sur la page de l'exercice : la vidéo, les étapes et le nombre de séries à faire.</p>
+  </div></section>
+  <section class="band" id="reglement"><div class="wrap">
+    <h2>Règlement intérieur</h2>
+    <ol>
+      <li>L'accès à la salle est réservé aux étudiants et personnels de l'IUT autorisés, aux horaires affichés.</li>
+      <li>Tenue de sport et chaussures propres réservées à la salle obligatoires.</li>
+      <li>Une serviette est obligatoire sur les bancs et les appareils.</li>
+      <li>Nettoyer le matériel après chaque utilisation.</li>
+      <li>Ranger les haltères, poids, élastiques, cordes et steps à leur place après usage.</li>
+      <li>Ne pas laisser tomber les poids au sol.</li>
+      <li>Un pareur est obligatoire pour le développé couché avec charge lourde.</li>
+      <li>Ne jamais s'entraîner seul dans la salle.</li>
+      <li>Signaler tout matériel abîmé ou toute blessure au responsable.</li>
+      <li>Respecter les autres : partager les appareils, limiter le bruit, pas de nourriture.</li>
+    </ol>
   </div></section>`;
   app.querySelectorAll(".filters button").forEach(b => b.onclick = () => { filter = b.dataset.z; home(); });
 }
@@ -75,7 +108,7 @@ function route() {
   const h = location.hash.slice(1);
   const e = EX.find(x => "exo-" + x.id === h);
   if (e) { exo(e); scrollTo(0, 0); } else home();
-  if (h === "comment") document.getElementById("comment")?.scrollIntoView();
+  if (h === "comment" || h === "reglement") document.getElementById(h)?.scrollIntoView();
 }
 
 addEventListener("hashchange", route);

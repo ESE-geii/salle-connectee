@@ -1,0 +1,31 @@
+COMMANDES GIT POUR METTRE LE SITE EN LIGNE
+==========================================
+
+À taper dans le terminal de VS Code, dans le dossier du projet.
+
+--- Envoyer ses modifications (à chaque fois) ---
+
+git add -A
+git commit -m "Description de la modification"
+git push
+
+
+--- Voir où en est le projet ---
+
+git status              (fichiers modifiés pas encore envoyés)
+git log --oneline       (historique des commits)
+git remote -v           (dépôt GitHub utilisé)
+
+
+--- Changer de dépôt GitHub (ex. le dépôt sport GEII) ---
+
+git remote set-url origin https://github.com/PSEUDO/NOM-DU-DEPOT.git
+git push -u origin main
+
+
+--- Récupérer les modifications faites par quelqu'un d'autre ---
+
+git pull
+
+
+Activer le site : sur GitHub, Settings > Pages > Branch : main, dossier / (root) > Save.
